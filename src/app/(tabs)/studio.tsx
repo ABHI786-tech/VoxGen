@@ -112,7 +112,7 @@ function Composer({
         // On web, CSS `flex: 0` is `0 1 0%` and collapses this bar off the screen.
         ...(Platform.OS === "web"
           ? { flexGrow: 0, flexShrink: 0, paddingBottom: 16 }
-          : { flex: 0, marginBottom: keyboardOpen ? 10 : insets.bottom - 90 }),
+          : { flex: 0, marginBottom: keyboardOpen ? 10 : insets.bottom - 80 }),
       }}
     >
       <View className="min-h-[52px] flex-row items-center gap-2 rounded-card border border-line bg-card py-1.5 pl-4 pr-2">
