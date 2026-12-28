@@ -1,15 +1,39 @@
 import { NativeTabs } from "expo-router/native-tabs";
-import { Platform } from "react-native";
+import { Keyboard, Platform } from "react-native";
 
 import WebTabs from "@/components/web-tabs";
+import { useEffect, useState } from "react";
+import { useStudioStore } from "@/store/studio-store";
 
 export default function TabLayout() {
+const [keyboardOpen, setKeyboardOpen] = useState(false);
+const inputFocused = useStudioStore((state) => state.inputFocused);
+
+useEffect(() => {
+  if (Platform.OS !== "android") return;
+  const show = Keyboard.addListener("keyboardDidShow", () =>
+    setKeyboardOpen(true),
+  );
+  const hide = Keyboard.addListener("keyboardDidHide", () => {
+    setKeyboardOpen(false);
+    useStudioStore.getState().setInputFocused(false);
+  });
+  return () => {
+    show.remove();
+    hide.remove();
+  };
+}, []);
   if (Platform.OS === "web") {
     return <WebTabs />;
   }
 
   return (
-    <NativeTabs>
+    // <NativeTabs tabBarRespectsIMEInsets={false} hidden={keyboardOpen}>
+
+    <NativeTabs
+      tabBarRespectsIMEInsets={false}
+      hidden={Platform.OS === "android" && (inputFocused || keyboardOpen)}
+    >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="house.fill" md="home" />

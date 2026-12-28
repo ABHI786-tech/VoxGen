@@ -409,7 +409,7 @@ export default function Home() {
                       // The whole row opens the player; the button just shows it's playable
                       <View className="h-9 w-9 items-center justify-center rounded-full bg-button">
                         <SymbolView
-                          name={{ ios: "play.fill", android: "play_arrow" }}
+                          name={{ ios: "play.fill", android: "play_arrow" , web: "play_arrow" }}
                           size={14}
                           tintColor={colors["on-button"]}
                         />

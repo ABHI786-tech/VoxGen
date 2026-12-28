@@ -21,7 +21,7 @@ if (!publishableKey) {
 }
 
 // Play voice-overs even when the iPhone silent switch is on
-setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
+setAudioModeAsync({ playsInSilentMode: true }).catch(() => { });
 
 export default function RootLayout() {
   return (

@@ -85,7 +85,7 @@ function Composer({
   inputRef,
 }: ComposerProps) {
   const [keyboardOpen, setKeyboardOpen] = useState(false);
-
+  const insets = useSafeAreaInsets();
   useEffect(() => {
     // iOS fires the "will" events in step with the keyboard animation; Android only has "did"
     const showEvent =
@@ -112,16 +112,18 @@ function Composer({
         // On web, CSS `flex: 0` is `0 1 0%` and collapses this bar off the screen.
         ...(Platform.OS === "web"
           ? { flexGrow: 0, flexShrink: 0, paddingBottom: 16 }
-          : { flex: 0 }),
+          : { flex: 0, marginBottom: keyboardOpen ? 10 : insets.bottom - 90 }),
       }}
     >
-      <View className="mb-2 min-h-[52px] flex-row items-center gap-2 rounded-card border border-line bg-card py-1.5 pl-4 pr-2">
+      <View className="min-h-[52px] flex-row items-center gap-2 rounded-card border border-line bg-card py-1.5 pl-4 pr-2">
         <TextInput
           ref={inputRef}
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
           placeholderTextColor={colors.muted}
+          onFocus={() => useStudioStore.getState().setInputFocused(true)}
+          onBlur={() => useStudioStore.getState().setInputFocused(false)}
           editable={!working}
           className="max-h-[110px] flex-1 text-[15px] tracking-normal text-ink outline-none leading-[22px] "
           returnKeyType="send"
@@ -139,7 +141,11 @@ function Composer({
             <ActivityIndicator color={colors.accent} />
           ) : (
             <SymbolView
-              name={{ ios: "arrow.up", android: "arrow_upward" }}
+              name={{
+                ios: "arrow.up",
+                android: "arrow_upward",
+                web: "arrow_upward",
+              }}
               size={18}
               tintColor={colors.accent}
             />
@@ -181,7 +187,11 @@ function StudioHeader({
             className="h-9 w-9 items-center justify-center rounded-full bg-accent-soft active:opacity-80"
           >
             <SymbolView
-              name={{ ios: "square.and.pencil", android: "edit_square" }}
+              name={{
+                ios: "square.and.pencil",
+                android: "edit_square",
+                web: "edit_square",
+              }}
               size={17}
               tintColor={colors.accent}
             />
@@ -202,6 +212,7 @@ function secondsFrom(idea: string) {
 function EmptyStudio() {
   const [idea, setIdea] = useState("");
   const createProject = useCreateProject();
+  const insets = useSafeAreaInsets();
 
   const start = () => {
     const brief = idea.trim();
@@ -236,7 +247,11 @@ function EmptyStudio() {
         contentContainerClassName="gap-3 px-4 pb-4"
         keyboardShouldPersistTaps="handled"
       >
-        <View className="flex-row items-center gap-3">
+        <View
+          className="flex-row items-center gap-3"
+          // style={{ paddingTop: insets.top + 20 }}
+ style={{ paddingTop: Platform.OS === "web" ? insets.top + 76 : insets.top + 12 }}
+        >
           <Timbo state="idle" size={46} />
           <Text className={agentBubble}>
             Hi, I&apos;m Timbo. Tell me what to voice, like &quot;a 30s Short on

@@ -17,6 +17,8 @@ type StudioState = {
   // whichever of them was picked last.
   clone: string | null;
   library: string;
+  inputFocused: boolean;
+  setInputFocused: (focused: boolean) => void;
   // A dialogue's second voice; the Host uses `voice`
   guestVoice: string;
   speed: number;
@@ -40,9 +42,16 @@ export const useStudioStore = create<StudioState>()((set) => ({
   speed: 1,
   setProjectId: (projectId) => set({ projectId, justOpened: !!projectId }),
   markSeen: () => set({ justOpened: false }),
-  setVoice: (voice) => set(findLibraryVoice(voice) ? { voice, library: voice } : { voice, clone: voice }),
+  setVoice: (voice) =>
+    set(
+      findLibraryVoice(voice)
+        ? { voice, library: voice }
+        : { voice, clone: voice },
+    ),
   setGuestVoice: (guestVoice) => set({ guestVoice }),
   setSpeed: (speed) => set({ speed }),
+  setInputFocused: (focused) => set({ inputFocused: focused }),
+  inputFocused: false,
 }));
 
 // Opens a project's chat in the Studio tab, from any screen
